@@ -1,143 +1,343 @@
-const CACHE_NAME = "smp-shpargalki-v8";
+const CACHE_NAME = 'smp-cheatsheets-v1';
 
-// ===== ФАЙЛЫ ДЛЯ ОФФЛАЙНА =====
-const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./styles.css",
-  "./manifest.json",
+const ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
 
-  // ===== ОСНОВНЫЕ СКРИПТЫ =====
-  "./скрипты/script.js",
-  "./скрипты/theme.js",
+  // media (корень)
+  './media/icon.png',
+  './media/ВИЧ1.jpg',
+  './media/ВИЧ2.jpg',
+  './media/ВИЧ3.jpg',
+  './media/ВИЧ4.jpg',
+  './media/ВИЧ5.jpg',
+  './media/ВИЧ6.jpg',
+  './media/КислородАТМ.jpg',
+  './media/КислородМРА.jpg',
+  './media/Ларингеалтные трубки.jpg',
+  './media/Мониторинг дефибриллятором.jpg',
+  './media/Приложение03.jpg',
+  './media/Приложение04.jpg',
+  './media/Приложение05.jpg',
+  './media/Приложение08.jpg',
+  './media/Приложение13.1.jpg',
+  './media/Приложение13.2.jpg',
+  './media/Приложение17.jpg',
+  './media/Трубка третьего поколения.mp4',
 
-  // ===== КАЛЬКУЛЯТОРЫ =====
-  "./Калькуляторы/ПрепаратыПедиатрия.js",
-  "./Калькуляторы/СрокБеременности.js",
-  "./Калькуляторы/ДетскиеНормы.js",
-  "./Калькуляторы/NEWS.js",
-  "./Калькуляторы/ШОКС.js",
-  "./Калькуляторы/ГЛАЗГО.js",
-  "./Калькуляторы/ТЭЛА.js",
-  "./Калькуляторы/LAMS.js",
+  // media/Угол
+  './media/Угол/01.png',
+  './media/Угол/02.png',
+  './media/Угол/03.png',
+  './media/Угол/04.png',
+  './media/Угол/05.png',
+  './media/Угол/06.png',
+  './media/Угол/07.png',
+  './media/Угол/08.png',
+  './media/Угол/09.png',
+  './media/Угол/10.png',
+  './media/Угол/11.png',
+  './media/Угол/12.png',
+  './media/Угол/13.png',
+  './media/Угол/14.png',
+  './media/Угол/15.png',
+  './media/Угол/16.png',
+  './media/Угол/17.png',
+  './media/Угол/18.png',
+  './media/Угол/19.png',
+  './media/Угол/20.png',
+  './media/Угол/21.png',
+  './media/Угол/22.png',
+  './media/Угол/23.png',
+  './media/Угол/24.png',
+  './media/Угол/25.png',
+  './media/Угол/26.png',
+  './media/Угол/27.png',
+  './media/Угол/28.png',
+  './media/Угол/29.png',
+  './media/Угол/30.png',
+  './media/Угол/31.png',
+  './media/Угол/32.png',
+  './media/Угол/33.png',
+  './media/Угол/34.png',
+  './media/Угол/35.png',
+  './media/Угол/36.png',
+  './media/Угол/37.png',
+  './media/Угол/38.png',
+  './media/Угол/39.png',
+  './media/Угол/40.png',
+  './media/Угол/41.png',
+  './media/Угол/42.png',
+  './media/Угол/43.png',
+  './media/Угол/44.png',
+  './media/Угол/45.png',
+  './media/Угол/46.png',
+  './media/Угол/47.png',
+  './media/Угол/48.png',
+  './media/Угол/49.png',
+  './media/Угол/50.png',
+  './media/Угол/51.png',
+  './media/Угол/52.png',
+  './media/Угол/53.png',
+  './media/Угол/54.png',
+  './media/Угол/55.png',
+  './media/Угол/56.png',
+  './media/Угол/57.png',
+  './media/Угол/58.png',
+  './media/Угол/59.png',
+  './media/Угол/60.png',
+  './media/Угол/61.png',
+  './media/Угол/62.png',
+  './media/Угол/63.png',
+  './media/Угол/крест.png',
 
-  // ===== ШАБЛОНЫ =====
-  "./Шаблоны/Акушерство.js",
-  "./Шаблоны/Анестезиология.js",
-  "./Шаблоны/Инфекция.js",
-  "./Шаблоны/Кардиология.js",
-  "./Шаблоны/Констатация.js",
-  "./Шаблоны/Неврология.js",
-  "./Шаблоны/Оториноларингология.js",
-  "./Шаблоны/Офтальмология.js",
-  "./Шаблоны/Педиатрия.js",
-  "./Шаблоны/Стоматология.js",
-  "./Шаблоны/Терапия.js",
-  "./Шаблоны/Токсикология.js",
-  "./Шаблоны/Травматология.js",
-  "./Шаблоны/Урология.js",
-  "./Шаблоны/Хирургия.js",
-  "./Шаблоны/Прочее.js",
+  // Скрипты
+  './Скрипты/algorithm-table.js',
+  './Скрипты/modal.js',
+  './Скрипты/zoom.js',
+  './Скрипты/Настройка.js',
+  './Скрипты/Приложения.js',
+  './Скрипты/Спасибо.js',
+  './Скрипты/Угол.js',
+  './Скрипты/Установка.js',
+  './Скрипты/Шпаргалки.js',
 
-  // ===== КАРТИНКИ =====
-  "./картинки/logo.png",
-  "./картинки/БаннерДоброПожаловать.jpg",
-  "./картинки/Диазепам.jpg",
-  "./картинки/Кетамин.jpg",
-  "./картинки/Морфин.jpg",
-  "./картинки/Фентанил.jpg",
-  "./картинки/Беспризорный.jpg"
+  // Шаблоны
+  './Шаблоны/Акушерство.js',
+  './Шаблоны/Анестезиология.js',
+  './Шаблоны/Инфекция.js',
+  './Шаблоны/Кардиология.js',
+  './Шаблоны/Констатация.js',
+  './Шаблоны/Неврология.js',
+  './Шаблоны/Оториноларингология.js',
+  './Шаблоны/Офтальмология.js',
+  './Шаблоны/Педиатрия.js',
+  './Шаблоны/Прочее.js',
+  './Шаблоны/Стоматология.js',
+  './Шаблоны/Терапия.js',
+  './Шаблоны/Токсикология.js',
+  './Шаблоны/Травматология.js',
+  './Шаблоны/Урология.js',
+  './Шаблоны/Хирургия.js',
+
+  // Калькуляторы
+  './Калькуляторы/CIWA.js',
+  './Калькуляторы/FLACC.js',
+  './Калькуляторы/LAMS.js',
+  './Калькуляторы/NEWS.js',
+  './Калькуляторы/ГЛАЗГО.js',
+  './Калькуляторы/Детские дозы.js',
+  './Калькуляторы/Детские нормы.js',
+  './Калькуляторы/ИВЛ дети.js',
+  './Калькуляторы/ОДН.js',
+  './Калькуляторы/Ожоги.js',
+  './Калькуляторы/Сроки беременности.js',
+  './Калькуляторы/ТЭЛА.js',
+  './Калькуляторы/ШОКС.js',
+  './Калькуляторы/Индекс Альговера.js',
+  './Калькуляторы/Эксикоз.js',
+
+  // Алгоритмы (взрослые)
+  './Алгоритмы/АлгАкушерство.js',
+  './Алгоритмы/АлгАнестезиология.js',
+  './Алгоритмы/АлгИнфекция.js',
+  './Алгоритмы/АлгКардиология.js',
+  './Алгоритмы/АлгНеврология.js',
+  './Алгоритмы/АлгОториноларингология.js',
+  './Алгоритмы/АлгОфтальмология.js',
+  './Алгоритмы/АлгПсихиатрия.js',
+  './Алгоритмы/АлгСтоматология.js',
+  './Алгоритмы/АлгТерапия.js',
+  './Алгоритмы/АлгТоксикология.js',
+  './Алгоритмы/АлгТравматология.js',
+  './Алгоритмы/АлгУрология.js',
+  './Алгоритмы/АлгХирургия.js',
+
+  // Алгоритмы (детские)
+  './Алгоритмы/ДетАнестезиология.js',
+  './Алгоритмы/ДетГинекология.js',
+  './Алгоритмы/ДетИнфекция.js',
+  './Алгоритмы/ДетКардиология.js',
+  './Алгоритмы/ДетНеврология.js',
+  './Алгоритмы/ДетНеонатология.js',
+  './Алгоритмы/ДетОториноларингология.js',
+  './Алгоритмы/ДетОфтальмология.js',
+  './Алгоритмы/ДетПедиатрия.js',
+  './Алгоритмы/ДетПсихиатрия.js',
+  './Алгоритмы/ДетСтоматология.js',
+  './Алгоритмы/ДетТоксикология.js',
+  './Алгоритмы/ДетТравматология.js',
+  './Алгоритмы/ДетУрология.js',
+  './Алгоритмы/ДетХирургия.js',
+
+  // МКБ-10
+  './МКБ/КЛАСС 1.js',
+  './МКБ/КЛАСС 2.js',
+  './МКБ/КЛАСС 3.js',
+  './МКБ/КЛАСС 4.js',
+  './МКБ/КЛАСС 5.js',
+  './МКБ/КЛАСС 6.js',
+  './МКБ/КЛАСС 7.js',
+  './МКБ/КЛАСС 8.js',
+  './МКБ/КЛАСС 9.js',
+  './МКБ/КЛАСС 10.js',
+  './МКБ/КЛАСС 11.js',
+  './МКБ/КЛАСС 12.js',
+  './МКБ/КЛАСС 13.js',
+  './МКБ/КЛАСС 14.js',
+  './МКБ/КЛАСС 15.js',
+  './МКБ/КЛАСС 16.js',
+  './МКБ/КЛАСС 17.js',
+  './МКБ/КЛАСС 18.js',
+  './МКБ/КЛАСС 19.1.js',
+  './МКБ/КЛАСС 19.2.js',
+  './МКБ/КЛАСС 19.3.js',
+  './МКБ/КЛАСС 19.4.js',
+  './МКБ/КЛАСС 19.5.js',
+  './МКБ/КЛАСС 19.6.js',
+  './МКБ/КЛАСС 19.7.js',
+  './МКБ/КЛАСС 19.8.js',
+  './МКБ/КЛАСС 19.9.js',
+  './МКБ/КЛАСС 19.10.js',
+  './МКБ/КЛАСС 19.11.js',
+  './МКБ/КЛАСС 19.12.js',
+  './МКБ/КЛАСС 19.13.js',
+  './МКБ/КЛАСС 19.14.js',
+  './МКБ/КЛАСС 19.15.js',
+  './МКБ/КЛАСС 19.16.js',
+  './МКБ/КЛАСС 19.17.js',
+  './МКБ/КЛАСС 19.18.js',
+  './МКБ/КЛАСС 19.19.js',
+  './МКБ/КЛАСС 19.20.js',
+  './МКБ/КЛАСС 19.21.js',
+  './МКБ/КЛАСС 19.22.js',
+  './МКБ/КЛАСС 19.23.js',
+  './МКБ/КЛАСС 19.24.js',
+  './МКБ/КЛАСС 19.25.js',
+  './МКБ/КЛАСС 19.26.js',
+  './МКБ/КЛАСС 19.27.js',
+  './МКБ/КЛАСС 19.28.js',
+  './МКБ/КЛАСС 19.29.js',
+  './МКБ/КЛАСС 19.30.js',
+  './МКБ/КЛАСС 19.31.js',
+  './МКБ/КЛАСС 19.32.js',
+  './МКБ/КЛАСС 19.33.js',
+  './МКБ/КЛАСС 19.34.js',
+  './МКБ/КЛАСС 19.35.js',
+  './МКБ/КЛАСС 19.36.js',
+  './МКБ/КЛАСС 19.37.js',
+  './МКБ/КЛАСС 19.38.js',
+  './МКБ/КЛАСС 19.39.js',
+  './МКБ/КЛАСС 19.40.js',
+  './МКБ/КЛАСС 19.41.js',
+  './МКБ/КЛАСС 19.42.js',
+  './МКБ/КЛАСС 19.43.js',
+  './МКБ/КЛАСС 19.44.js',
+  './МКБ/КЛАСС 19.45.js',
+  './МКБ/КЛАСС 19.46.js',
+  './МКБ/КЛАСС 19.47.js',
+  './МКБ/КЛАСС 19.48.js',
+  './МКБ/КЛАСС 19.49.js',
+  './МКБ/КЛАСС 19.50.js',
+  './МКБ/КЛАСС 21.js',
+  './МКБ/КЛАСС 22.js'
 ];
 
-// =======================
-// INSTALL
-// =======================
-self.addEventListener("install", event => {
-  self.skipWaiting();
+// =========================================
+// Установка — кэшируем всё (битый файл не ломает установку)
+// =========================================
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(
+        ASSETS.map((url) =>
+          cache.add(url).catch((e) => console.warn('[SW] Не закэширован:', url, e))
+        )
+      ))
+      .then(() => self.skipWaiting())   // активируем после заполнения кэша
   );
 });
 
-// =======================
-// ACTIVATE
-// =======================
-self.addEventListener("activate", event => {
+// =========================================
+// Активация — удаляем старые кэши
+// =========================================
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.map(key => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      )
-    )
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// =======================
-// FETCH
-// =======================
-self.addEventListener("fetch", event => {
+// =========================================
+// Fetch — гибридная стратегия по типам
+// =========================================
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // ===== HTML — ВСЕГДА С СЕРВЕРА (если онлайн)
-  if (event.request.mode === "navigate") {
+  // 1. Навигация (HTML) — Network First, офлайн → index.html
+  if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
-        .then(response => {
+      fetch(req)
+        .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, copy);
-          });
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
-  // ===== JS / CSS — STALE WHILE REVALIDATE
+  // 2. JS / CSS — Network First (свежесть кода), офлайн → кэш
+  if (req.destination === 'script' || req.destination === 'style') {
+    event.respondWith(
+      fetch(req)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
+
+  // 3. Картинки / видео / шрифты — Cache First (быстро, редко меняются)
   if (
-    event.request.destination === "script" ||
-    event.request.destination === "style"
+    req.destination === 'image' ||
+    req.destination === 'video' ||
+    req.destination === 'font'
   ) {
     event.respondWith(
-      caches.match(event.request).then(cached => {
-        const fetchPromise = fetch(event.request)
-          .then(response => {
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(event.request, response.clone());
-            });
-            return response;
-          })
-          .catch(() => cached);
-
-        return cached || fetchPromise;
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          return response;
+        });
       })
     );
     return;
   }
 
-  // ===== КАРТИНКИ — CACHE FIRST
-  if (event.request.destination === "image") {
-    event.respondWith(
-      caches.match(event.request).then(cached => {
-        return (
-          cached ||
-          fetch(event.request).then(response => {
-            caches.open(CACHE_NAME).then(cache => {
-              cache.put(event.request, response.clone());
-            });
-            return response;
-          })
-        );
+  // 4. Всё остальное — Network First, офлайн → кэш
+  event.respondWith(
+    fetch(req)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        return response;
       })
-    );
-    return;
-  }
-
+      .catch(() => caches.match(req, { ignoreSearch: true }))
+  );
 });

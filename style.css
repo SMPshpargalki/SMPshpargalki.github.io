@@ -1,0 +1,2119 @@
+/* =========================================
+   1. БАЗОВЫЕ НАСТРОЙКИ И СБРОС
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-color: #f2f3f5;
+    --text-color: #222222;
+    --panel-bg: #ffffff;
+    --panel-sub-bg: #f7f7f7;
+    --panel-border: #cccccc;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    --btn-main: #C62828;
+    --btn-sub: #3A6EA5;
+    --btn-child: #2E7D32;
+    --btn-text: #ffffff;
+
+    --header-height: 70px;
+    --search-height: 66px;
+}
+
+body.dark-theme {
+    --bg-color: #111111;
+    --text-color: #e6e6e6;
+    --panel-bg: #1d1d1d;
+    --panel-sub-bg: #242424;
+    --panel-border: #333333;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    /* Цвета кнопок и текста кнопок управляются через Настройка.js и НЕ переопределяются темой */
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* =========================================
+   2. ШАПКА (FIXED)
+   ========================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--panel-bg);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 120;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+}
+.header-right { justify-content: flex-end; gap: 10px; }
+
+.logo { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.logo.hidden-logo { display: none; }
+.cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
+body.dark-theme .cross { background-color: #ffffff; }
+
+.header-title-main {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-color);
+    text-align: center;
+    flex: 1 1 auto;
+    padding: 0 5px;
+    min-width: 0;
+    white-space: normal;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
+.back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.back-btn:active { transform: scale(0.95); opacity: 0.8; }
+.theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
+.theme-btn.hidden-btn { display: none; }
+
+/* =========================================
+   3. КОНТЕЙНЕР КОНТЕНТА (СКРОЛЛ)
+   ========================================= */
+.app-content {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--header-height));
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   4. БЛОК ПОИСКА (FIXED)
+   ========================================= */
+.search-container {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: var(--search-height);
+    padding: 10px 20px 8px;
+    background-color: var(--bg-color);
+    z-index: 115;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+#search-input, #template-search-input, #shpargalki-search-input, #apps-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 18px;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    outline: none;
+    box-shadow: var(--shadow);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #apps-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus {
+    border-color: var(--btn-main);
+}
+
+/* =========================================
+   5. ГЛАВНАЯ СТРАНИЦА
+   ========================================= */
+#page-main {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+#page-main .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 20px 20px;
+}
+
+.menu-btn { 
+display: block; 
+width: 100%; 
+padding: 18px 15px; 
+background-color: var(--btn-main); 
+color: var(--btn-text); 
+border: none; 
+border-radius: 14px; 
+font-size: 18px; 
+font-weight: 500; 
+cursor: pointer; 
+box-shadow: var(--shadow); 
+transition: transform 0.1s, opacity 0.2s; 
+flex-shrink: 0; }
+.menu-btn:active { transform: scale(0.98); opacity: 0.9; }
+.menu-btn.hidden { display: none; }
+
+.menu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.menu-btn-half {
+    padding: 18px 8px;
+}
+
+/* =========================================
+   6. ОБЩИЕ СТИЛИ КОНТЕЙНЕРОВ СПИСКОВ
+   ========================================= */
+#page-templates {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 20px 40px;
+}
+
+.accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 19px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.accordion-header:active { opacity: 0.9; }
+.accordion-header::after { display: none; }
+.accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
+.accordion-item.active .accordion-content { display: block; }
+
+.template-btn { display: block; width: calc(100% - 24px); margin: 8px auto; padding: 12px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 18px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
+.template-btn:active { opacity: 0.9; transform: scale(0.98); }
+
+/* =========================================
+   7. ШАБЛОНЫ: СТРАНИЦА НОЗОЛОГИЙ И ПОИСК
+   ========================================= */
+#templates-list .accordion-header {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: none;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#templates-list .accordion-header:active {
+    opacity: 0.9;
+}
+
+.template-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 4px;
+}
+
+.template-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ
+   ========================================= */
+#page-templates-list {
+    padding-top: 10px;
+    min-height: 100%;
+}
+
+#page-templates-list .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+#page-templates-list .list-container {
+    gap: 8px;
+}
+
+/* =========================================
+   8. МОДАЛЬНОЕ ОКНО
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: var(--panel-bg);
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    max-height: 85vh;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.modal-scroll-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px;
+    padding-bottom: 10px;
+}
+
+.modal-header {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.modal-body-text {
+    line-height: 1.5;
+    font-size: 17px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-color);
+}
+
+.modal-body-text img,
+.modal-body-text video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+    cursor: pointer;
+}
+
+.modal-close-btn {
+    background-color: var(--btn-main);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s, background-color 0.2s;
+    align-self: flex-end;
+    margin: 15px 20px;
+    flex-shrink: 0;
+}
+
+.modal-close-btn:active {
+    background-color: #c0303a;
+    transform: scale(0.95);
+}
+
+/* =========================================
+   9. АДАПТАЦИЯ (Мобильные устройства)
+   ========================================= */
+@media (max-width: 480px) {
+    .header { padding-left: 12px; padding-right: 12px; }
+    .header-title-main { font-size: 20px; }
+    .header-subtitle { font-size: 19px; }
+    .back-btn { padding: 7px 12px; font-size: 16px; }
+    .search-container { padding-left: 15px; padding-right: 15px; }
+    #page-main .menu { padding-left: 15px; padding-right: 15px; }
+    .accordion-container { padding-left: 15px; padding-right: 15px; }
+    .list-container { padding-left: 15px; padding-right: 15px; }
+}
+
+/* =========================================
+   10. СТРАНИЦА ШПАРГАЛКИ
+   ========================================= */
+#page-shpargalki {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 20px 40px;
+}
+
+.list-item-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+}
+
+.list-item-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+#page-shpargalki .list-item-btn.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   10.1. СТРАНИЦА ПРИЛОЖЕНИЙ К АЛГОРИТМАМ
+   ========================================= */
+#page-apps {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+/* =========================================
+   11. КНОПКА ОЧИСТКИ ПОИСКА (КРЕСТИК)
+   ========================================= */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#search-input, #apps-search-input, #template-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
+    padding-right: 40px;
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.clear-search-btn:active {
+    opacity: 1;
+}
+
+/* =========================================
+   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ
+   ========================================= */
+#page-calculators {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.calculators-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 20px;
+}
+
+.calculator-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    min-height: 60px;
+}
+
+.calculator-btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+@media (max-width: 360px) {
+    .calculator-btn {
+        font-size: 15px;
+        padding: 12px 5px;
+    }
+}
+
+#calculators-list .calculator-btn.search-hidden {
+    display: none !important;
+}
+
+#page-calculators .search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#calculators-search-input {
+    padding-right: 40px;
+}
+
+#page-calculators .calculators-grid {
+    padding: 10px 20px 20px;
+}
+
+/* =========================================
+   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ
+   ========================================= */
+.calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.calc-title {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+.calc-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.calc-row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel-sub-bg);
+    padding: 10px 12px;
+    border-radius: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.calc-label {
+    flex: 1 1 100%;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+@media (min-width: 400px) {
+    .calc-label {
+        flex: 1 1 50%;
+        margin-bottom: 0;
+    }
+}
+.calc-select-wrapper {
+    flex: 1 1 120px;
+    min-width: 100px;
+}
+.calc-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+}
+.calc-score {
+    flex-shrink: 0;
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--text-color);
+    min-width: 25px;
+    text-align: right;
+}
+.calc-total-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+.calc-total-value {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+/* =========================================
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА
+   ========================================= */
+#page-single-calculator {
+    padding-top: 10px;
+}
+
+.calc-page-container {
+    padding: 0px 15px 15px;
+}
+
+#page-single-calculator .calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#page-single-calculator .calc-title {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+    line-height: 1.2;
+    margin-bottom: 5px;
+    margin-top: 0px;
+}
+
+#page-single-calculator .calc-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#page-single-calculator .calc-row-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#page-single-calculator .calc-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.15;
+    flex: none;
+}
+
+#page-single-calculator .calc-select-wrapper {
+    width: 130px;
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23222222%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 8px;
+}
+
+#page-single-calculator .calc-score {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text-color);
+    width: 25px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--text-color);
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+#page-single-calculator .calc-total-value {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+@media (max-width: 360px) {
+    #page-single-calculator .calc-row-item {
+        grid-template-columns: 1fr auto;
+        row-gap: 3px;
+        padding: 6px 8px;
+    }
+    #page-single-calculator .calc-label {
+        grid-column: 1 / -1;
+        font-size: 14px;
+    }
+    #page-single-calculator .calc-select-wrapper {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ
+   ========================================= */
+#page-single-calculator .calc-result-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 17px;
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+}
+
+#page-single-calculator .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+#page-single-calculator .result-row:last-child {
+    border-bottom: none;
+}
+
+#page-single-calculator .result-row span {
+    color: #666;
+}
+
+body.dark-theme #page-single-calculator .result-row span {
+    color: #aaa;
+}
+
+#page-single-calculator .result-row b {
+    font-weight: 700;
+}
+
+/* =========================================
+   16. СТИЛИ ДЛЯ КАЛЬКУЛЯТОРА ДЕТСКИХ ДОЗ
+   ========================================= */
+.pediatric-search-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#page-single-calculator .pediatric-search-wrapper .search-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.calc-search-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 17px;
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    outline: none;
+    width: 100%;
+}
+
+#page-single-calculator #drug-search-input {
+    padding-right: 40px;
+}
+
+.calc-search-btn {
+    background-color: #e6e6e6;
+    border: none;
+    border-radius: 10px;
+    width: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #f39c12;
+    flex-shrink: 0;
+}
+
+body.dark-theme .calc-search-btn {
+    background-color: #333;
+}
+
+#page-single-calculator #drug-clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    z-index: 10;
+}
+
+#page-single-calculator #drug-clear-btn:active {
+    opacity: 1;
+}
+
+.drug-list-dropdown {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.drug-list-item {
+    padding: 14px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 17px;
+    color: var(--text-color);
+}
+
+.drug-list-item:last-child {
+    border-bottom: none;
+}
+
+.drug-list-item:hover {
+    background-color: var(--panel-sub-bg);
+}
+
+.med-info-box {
+    background: var(--panel-sub-bg);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.med-weight-block {
+    margin-bottom: 10px;
+}
+
+.med-result-box {
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА
+   ========================================= */
+.gender-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.gender-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+    opacity: 0.6;
+}
+
+.gender-btn.active {
+    opacity: 1;
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--bg-color) inset;
+    transform: scale(1.02);
+}
+
+.btn-boy {
+    background-color: #4A90E2;
+}
+
+.btn-girl {
+    background-color: #E24A90;
+}
+
+#page-single-calculator .calc-result-box {
+    font-size: 17px;
+}
+
+#page-single-calculator .result-row {
+    padding: 10px 0;
+}
+
+/* =========================================
+   18. ТОЧЕЧНЫЕ НАСТРОЙКИ ДЛЯ "ДЕТСКИХ НОРМ"
+   ========================================= */
+#page-single-calculator .norm-label {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: var(--text-color);
+}
+
+#page-single-calculator .norm-select {
+    font-size: 18px !important;
+    padding: 8px 10px !important;
+}
+
+#page-single-calculator .custom-norm-row {
+    padding: 15px !important;
+    gap: 12px;
+}
+
+#page-single-calculator .gender-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+#page-single-calculator .gender-btn {
+    flex: 1;
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+#page-single-calculator .gender-btn.active {
+    opacity: 1;
+    border-color: var(--text-color);
+    transform: scale(1.02);
+}
+
+#page-single-calculator .btn-boy {
+    background-color: #4A90E2;
+}
+
+#page-single-calculator .btn-girl {
+    background-color: #E24A90;
+}
+
+/* =========================================
+   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ
+   ========================================= */
+#page-algorithms,
+#page-algorithms-child {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+#page-algorithms .accordion-container,
+#page-algorithms-child .accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 20px 40px;
+}
+
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: none;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#algorithms-list .accordion-header:active,
+#algorithms-child-list .accordion-header:active {
+    opacity: 0.9;
+}
+
+/* =========================================
+   20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ
+   ========================================= */
+#page-algorithms-list,
+#page-algorithms-child-list {
+    padding-top: 10px;
+    min-height: 100%;
+}
+
+#page-algorithms-list .list-container,
+#page-algorithms-child-list .list-container {
+    gap: 8px;
+}
+
+#page-algorithms-list .template-btn,
+#page-algorithms-child-list .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px;
+    height: calc(100vh - var(--header-height));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+.algorithm-scroll-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    -webkit-overflow-scrolling: touch;
+}
+
+.algorithm-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.algorithm-table th {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body.dark-theme .algorithm-table th {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+.algorithm-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-color);
+    vertical-align: top;
+    word-wrap: break-word;
+}
+
+.algorithm-table .sticky-col {
+    width: 35%;
+    background-color: var(--panel-sub-bg);
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.algorithm-table th.sticky-col {
+    z-index: 15;
+    background-color: #e2e8f0;
+    color: #1a202c;
+}
+
+body.dark-theme .algorithm-table th.sticky-col {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+.algorithm-table .slidable-head,
+.algorithm-table .slidable-cell {
+    width: 65%;
+}
+
+/* =========================================
+   СЛАЙДЫ В ТАБЛИЦЕ АЛГОРИТМА (плавный скролл)
+   ========================================= */
+.swipe-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.swipe-track {
+    display: flex;
+    width: 200%;
+    transition: transform 0.25s ease;
+    will-change: transform;
+}
+
+.swipe-track .slide-content {
+    flex: 0 0 50%;
+    width: 50%;
+    box-sizing: border-box;
+    overflow: hidden;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    padding-right: 4px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.algorithm-table .slidable-cell {
+    overflow: hidden;
+}
+
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
+
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
+
+.algorithm-table ul {
+    padding-left: 18px;
+    margin: 0;
+}
+.algorithm-table li {
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+/* =========================================
+   22. СТРАНИЦА МКБ-10 (РАЗДЕЛЫ)
+   ========================================= */
+#page-icd10-sections {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.icd10-sections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 20px 40px;
+}
+
+.icd10-section-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.icd10-section-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.icd10-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+}
+
+/* =========================================
+   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10
+   ========================================= */
+#page-icd10-list {
+    padding-top: 20px;
+    min-height: 100%;
+}
+
+.icd10-page-title {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    padding: 0 20px;
+}
+
+.icd10-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 20px 40px;
+}
+
+.icd10-code-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--btn-child);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    width: 100%;
+}
+
+.icd10-code-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.icd10-code-left {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 65px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    opacity: 0.9;
+    border-right: 1px solid rgba(255,255,255,0.3);
+    padding-right: 10px;
+    margin-right: 15px;
+}
+
+.icd10-code-right {
+    flex-grow: 1;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* =========================================
+   24. АККОРДЕОН XIX
+   ========================================= */
+.icd10-sections-grid .accordion-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: var(--panel-bg);
+}
+
+.icd10-sections-grid .accordion-header {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: var(--btn-sub-size);
+    font-weight: var(--btn-sub-weight, 700);
+    line-height: 1.4;
+}
+
+.icd10-sections-grid .accordion-content {
+    padding: 10px 12px 12px;
+    background-color: var(--bg-color);
+}
+
+.icd10-sub-btn {
+    margin: 6px 0;
+    background-color: #2f6b9a;
+}
+
+body.dark-theme .icd10-sub-btn {
+    background-color: #4a78ab;
+}
+
+.icd10-accordion-item .accordion-content {
+    display: block !important;
+}
+
+.icd10-accordion-item.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   25. ПЕРЕНОС ТЕКСТА В ШАПКЕ НА СТРАНИЦАХ СПИСКОВ АЛГОРИТМОВ
+   ========================================= */
+body:has(#page-algorithms-list[style*="display: block"]) .header-title-main,
+body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-main {
+    font-size: 20px !important;
+    line-height: 1.2;
+    white-space: normal !important;
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 0 2px;
+    text-align: center;
+}
+
+/* =========================================
+   26. ПОИСК ПО АЛГОРИТМАМ (СТИЛИ СОВПАДЕНИЙ)
+   ========================================= */
+.algorithm-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 0 4px 0;
+}
+
+.algorithm-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   27. КОНТЕЙНЕР НОЗОЛОГИИ НА СТРАНИЦАХ СПИСКОВ
+   ========================================= */
+#algorithms-list-content > .accordion-content,
+#algorithms-child-list-content > .accordion-content,
+#templates-list-content > .accordion-content {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    background-color: transparent;
+    padding: 10px 0 0;
+}
+
+/* =========================================
+   28. ГЛОБАЛЬНЫЙ ПОИСК НА ГЛАВНОЙ СТРАНИЦЕ
+   ========================================= */
+.global-search-results {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 20px 40px;
+}
+
+.global-search-empty {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--text-color);
+    font-size: 17px;
+}
+
+.global-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.global-matches .template-btn,
+.global-matches .list-item-btn {
+    width: 100%;
+    margin: 0;
+}
+
+.global-matches .calculator-btn {
+    width: 100%;
+    min-height: 0;
+    padding: 14px 15px;
+    text-align: center;
+    display: block;
+}
+
+.global-matches .icd10-code-btn {
+    width: 100%;
+}
+
+.search-group-btn {
+    font-size: 17px;
+    padding: 14px 15px;
+}
+
+.alg-toggle-btn {
+    padding: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.alg-toggle {
+    display: flex;
+    width: 100%;
+    gap: 4px;
+}
+
+.alg-toggle-part {
+    flex: 1;
+    padding: 14px 8px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.2s, background 0.2s;
+    background-color: var(--btn-main);
+    color: var(--btn-text);
+    border-radius: 14px;
+    opacity: 0.35;
+}
+
+.alg-toggle-part.active {
+    opacity: 1;
+    background-color: var(--btn-main);
+}
+
+/* =========================================
+   29. СТРАНИЦА ДОКУМЕНТА (ШАБЛОНЫ, ШПАРГАЛКИ, ПРИЛОЖЕНИЯ)
+   ========================================= */
+#page-app-doc {
+    padding-top: 10px;
+    min-height: 100%;
+}
+
+.app-doc-container {
+    padding: 10px 20px 40px;
+}
+
+.doc-title {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--text-color);
+    margin-bottom: 14px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.doc-subtitle {
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text-color);
+    margin: 18px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.doc-note {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 14px;
+    color: var(--text-color);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.zoom-table-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: var(--panel-bg);
+    touch-action: pan-y;
+}
+
+.zoom-table-inner {
+    transform-origin: 0 0;
+    will-change: transform;
+    padding: 6px;
+    width: 900px;
+}
+
+.zoom-table-inner table {
+    border-collapse: collapse;
+    margin: 0;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.zoom-table-inner.doc-style th,
+.zoom-table-inner.doc-style td {
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-wrap: break-word;
+}
+
+.zoom-table-inner.doc-style th {
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-align: center;
+}
+
+.zoom-table-inner.doc-style td:first-child,
+.zoom-table-inner.doc-style th:first-child {
+    text-align: center;
+}
+
+.zoom-img-inner {
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.zoom-img-inner img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.app-doc-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+}
+
+.app-doc-container video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+}
+
+/* =========================================
+   30. АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ (документ)
+   ========================================= */
+@media (max-width: 480px) {
+    .app-doc-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* =========================================
+   31. ЛОГОТИП В ШАПКЕ (КЛИКАБЕЛЬНЫЙ)
+   ========================================= */
+.logo {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: transform 0.15s;
+}
+
+.logo:active {
+    transform: scale(0.92);
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.logo-img.hidden {
+    display: none;
+}
+
+/* =========================================
+   32. МОДАЛЬНОЕ ОКНО ВЫБОРА ЛОГОТИПА
+   ========================================= */
+.logo-choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.logo-choice {
+    background: var(--panel-sub-bg);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.logo-choice img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+}
+
+.logo-choice.active {
+    border-color: var(--btn-main);
+    box-shadow: 0 0 0 2px var(--btn-main) inset;
+}
+
+.logo-choice:active {
+    transform: scale(0.95);
+}
+
+#logo-file-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--panel-border);
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* =========================================
+   33. СТРАНИЦА УСТАНОВКИ ПРИЛОЖЕНИЯ
+   ========================================= */
+#page-install {
+    padding: 20px 20px 40px;
+    min-height: 100%;
+}
+
+#page-thanks {
+    padding: 20px 20px 40px;
+    min-height: 100%;
+}
+
+.install-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.install-text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.install-subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 6px;
+}
+
+.install-list {
+    padding-left: 22px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.install-list li {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--text-color);
+}
+
+.install-url-block {
+    margin-top: 10px;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.install-url-label {
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.install-url-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--btn-sub);
+    word-break: break-all;
+}
+
+.install-copy-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s, background-color 0.2s;
+    text-align: center;
+    margin-top: 6px;
+}
+
+.install-copy-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.install-copy-btn.copied {
+    background-color: var(--btn-child);
+}
+
+/* =========================================
+   34. ПРИМЕЧАНИЕ ПОД ТАБЛИЦЕЙ АЛГОРИТМА
+   ========================================= */
+.algorithm-note {
+    padding: 14px 15px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-color);
+    background-color: var(--panel-bg);
+    border-top: 1px solid var(--panel-border);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   35. КРОСС-ССЫЛКИ «См. алгоритм …» В ТАБЛИЦЕ АЛГОРИТМА
+   ========================================= */
+.alg-ref {
+    color: #e63946;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    font-weight: 500;
+}
+
+.alg-ref:active {
+    color: #b02a37;
+}
+
+body.dark-theme .alg-ref {
+    color: #ff6b78;
+}
+
+body.dark-theme .alg-ref:active {
+    color: #ff9aa3;
+}
+
+/* =========================================
+   36. ПЕРЕМЕННЫЕ НАСТРОЕК (переопределяются JS)
+   ========================================= */
+:root {
+    /* Текстовые цвета по умолчанию (чёрный на зелёных, белый на красных/синих) */
+    --btn-main-text: #ffffff;
+    --btn-sub-text: #ffffff;
+    --btn-child-text: #ffffff;
+
+    /* Размеры шрифта (три ступени) */
+    --btn-main-size: 20px;
+    --btn-sub-size: 20px;
+    --btn-child-size: 19px;
+
+    /* Жирность (число) */
+    --btn-main-weight: 700;
+    --btn-sub-weight: 700;
+    --btn-child-weight: 700;
+
+    /* Стиль начертания (normal / italic) */
+    --btn-main-fontstyle: normal;
+    --btn-sub-fontstyle: normal;
+    --btn-child-fontstyle: normal;
+}
+
+/* Красные (главное меню, шапка, модалка) */
+.menu-btn,
+.back-btn,
+.modal-close-btn {
+    color: var(--btn-main-text);
+    font-size: var(--btn-main-size);
+    font-weight: var(--btn-main-weight, 700);
+    font-style: var(--btn-main-fontstyle, normal);
+}
+.menu-btn-half { font-size: var(--btn-main-size); }
+
+/* Синие (2-й уровень) */
+.accordion-header,
+.list-item-btn,
+.calculator-btn,
+.icd10-section-btn,
+.icd10-sub-btn,
+.install-copy-btn,
+.alg-toggle-part,
+#templates-list .accordion-header,
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
+    color: var(--btn-sub-text);
+    font-size: var(--btn-sub-size);
+    font-weight: var(--btn-sub-weight, 700);
+    font-style: var(--btn-sub-fontstyle, normal);
+}
+.icd10-code-left { font-size: calc(var(--btn-child-size) - 6px); }
+
+/* Зелёные (3-й уровень) */
+.template-btn,
+.icd10-code-btn,
+.icd10-code-right {
+    color: var(--btn-child-text);
+    font-size: var(--btn-child-size);
+    font-weight: var(--btn-child-weight, 700);
+    font-style: var(--btn-child-fontstyle, normal);
+}
+
+/* =========================================
+   37. КНОПКА НАСТРОЕК
+   ========================================= */
+.settings-btn {
+    background: var(--panel-sub-bg);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.settings-btn:active { transform: rotate(45deg) scale(0.95); }
+.settings-btn.hidden-btn { display: none; }
+
+/* =========================================
+   38. МОДАЛЬНОЕ ОКНО НАСТРОЕК
+   ========================================= */
+#settings-modal .modal-content { max-width: 440px; }
+#settings-modal .modal-scroll-area { padding: 16px 16px 8px; }
+#settings-modal .modal-header { font-size: 20px; margin-bottom: 10px; }
+#settings-modal .modal-close-btn { padding: 10px 20px; font-size: 16px; margin: 10px 16px; }
+
+.settings-section {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.settings-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.settings-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.settings-theme-toggle {
+    display: flex;
+    gap: 6px;
+}
+.settings-theme-btn {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.settings-theme-btn.active { border-color: var(--btn-main); }
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 3px 0;
+}
+.settings-label {
+    font-size: 14px;
+    color: var(--text-color);
+    flex: 1;
+}
+
+.settings-palette-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--panel-border);
+    background: var(--panel-bg);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.settings-palette-btn .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: block;
+}
+
+.settings-palette-popup {
+    display: none;
+    position: absolute;
+    z-index: 300;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 8px;
+    width: 200px;
+    right: 16px;
+    top: 60px;
+}
+.settings-palette-popup.open { display: block; }
+
+.settings-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.settings-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    background: #fff;
+}
+.settings-swatch.selected {
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--panel-bg) inset;
+}
+
+.settings-text-styles {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+.settings-text-style-btn {
+    flex: 1;
+    padding: 6px 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+}
+.settings-text-style-btn.active { border-color: var(--btn-main); }
+.settings-text-style-btn.bold { font-weight: 700; }
+.settings-text-style-btn.italic { font-style: italic; }
+
+.settings-font-sizes {
+    display: flex;
+    gap: 4px;
+}
+.settings-font-size-btn {
+    flex: 1;
+    padding: 6px 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+}
+.settings-font-size-btn.active { border-color: var(--btn-main); }
+
+.settings-reset-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.settings-reset-btn:active { opacity: 0.8; }
+
+/* =========================================
+   39. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
+   ========================================= */
+.algorithm-zoom-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.algorithm-scroll-wrapper {
+    --alg-font-size: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    height: 100%;
+}
+
+.algorithm-table td,
+.algorithm-table li,
+.algorithm-table .slide-content,
+.algorithm-table .algorithm-note {
+    font-size: var(--alg-font-size, 12px);
+}
+
+.algorithm-table th {
+    font-size: 13px;
+}
+
+.algorithm-table td {
+    padding: 10px 8px;
+}
+
+/* =========================================
+   40. ZOOM ТЕКСТА В ШАБЛОНАХ И ШПАРГАЛКАХ
+   ========================================= */
+.app-doc-container {
+    --doc-font-size: 16px;
+}
+
+.app-doc-container,
+.app-doc-container p,
+.app-doc-container li,
+.app-doc-container .doc-note,
+.app-doc-container .doc-subtitle,
+.app-doc-container .doc-title {
+    font-size: var(--doc-font-size);
+}

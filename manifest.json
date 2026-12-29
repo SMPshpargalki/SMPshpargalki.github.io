@@ -1,14 +1,14 @@
 {
-  "name": "СМП Шпаргалки",
-  "short_name": "СМП Шпаргалки",
+  "name": "СМП Шпаргалки2",
+  "short_name": "СМП Шпаргалки2",
   "description": "Приложение для быстрого доступа к шаблонам карт вызовов и шпаргалкам для СМП",
-  "start_url": "index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#e63946",
+  "theme_color": "#dc3545",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "media/icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
