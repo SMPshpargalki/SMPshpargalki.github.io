@@ -145,6 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
     /* =========================================================
        ZOOM ТЕКСТА в шаблонах и шпаргалках (pinch двумя пальцами)
        Увеличивает только шрифт, не картинки/структуру.
+       Инициализируется НА КОНКРЕТНОМ .app-doc-container,
+       поэтому в приложениях (где initDocTextZoom не вызывается)
+       зум текста полностью отсутствует.
        ========================================================= */
     const DOC_ZOOM_MIN = 1;
     const DOC_ZOOM_MAX = 3;
@@ -152,16 +155,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initDocTextZoom(page) {
         if (!page) return;
-        if (page.dataset.docZoomInit === '1') return;
-        page.dataset.docZoomInit = '1';
+        const container = page.querySelector('.app-doc-container');
+        if (!container) return;
+        if (container.dataset.docZoomInit === '1') return;
+        container.dataset.docZoomInit = '1';
 
         let zoom = 1;
         let pinchStartDist = 0;
         let pinchStartZoom = 1;
 
         function applyZoom() {
-            const container = page.querySelector('.app-doc-container');
-            if (!container) return;
             container.style.setProperty('--doc-font-size', (DOC_BASE_FONT * zoom).toFixed(2) + 'px');
         }
 
@@ -170,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
         }
 
-        page.addEventListener('touchstart', (e) => {
+        container.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
                 // Если оба пальца на картинке/таблице в zoom-обёртке — не мешаем initAppZoom
                 if (e.target.closest('.zoom-table-wrap')) return;
@@ -180,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: false });
 
-        page.addEventListener('touchmove', (e) => {
+        container.addEventListener('touchmove', (e) => {
             if (e.touches.length === 2) {
                 if (e.target.closest('.zoom-table-wrap')) return;
                 e.preventDefault();
@@ -194,13 +197,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: false });
 
-        page.addEventListener('touchend', (e) => {
+        container.addEventListener('touchend', (e) => {
             if (e.touches.length < 2) pinchStartDist = 0;
         }, { passive: true });
 
         // Двойной тап — сброс
         let lastTap = 0;
-        page.addEventListener('touchend', (e) => {
+        container.addEventListener('touchend', (e) => {
             if (e.touches.length === 0 && zoom > 1) {
                 const now = Date.now();
                 if (now - lastTap < 300) {
